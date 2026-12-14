@@ -27,6 +27,7 @@ The module follows `pm_paypal.inc.php` conventions:
 | `public_html/includes/modules/payment/pm_paypal.inc.php` | `includes/modules/payment/pm_paypal.inc.php` | LiteCart module class |
 | `public_html/includes/paypal/autoload.php`  | `includes/paypal/autoload.php`               | PSR-4 autoloader (no Composer on store) |
 | `public_html/includes/paypal/src/*`         | `includes/paypal/src/*`                      | Config, Client, Currency, exception, Auth/*, Http/* |
+| `public_html/images/payment/paypal.png`     | `images/payment/paypal.png`                  | Bundled official PayPal logo (default payment-option icon) |
 
 `AGENTS.md` and `README.md` at the repository root never ship to the store.
 

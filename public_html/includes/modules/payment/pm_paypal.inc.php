@@ -21,6 +21,9 @@ class pm_paypal
     public $website = 'https://github.com/insanity54/litecart-paypal';
     public $priority = 0;
 
+    /** Bundled official PayPal logo used when no custom icon is set. */
+    private const DEFAULT_ICON = 'images/payment/paypal.png';
+
     private ?Client $client = null;
     private bool $clientInitialized = false;
 
@@ -94,7 +97,7 @@ class pm_paypal
             'options' => [
                 [
                     'id' => 'paypal',
-                    'icon' => $this->settings['icon'] ?? '',
+                    'icon' => !empty($this->settings['icon']) ? $this->settings['icon'] : self::DEFAULT_ICON,
                     'name' => language::translate(__CLASS__ . ':title_paypal', 'PayPal'),
                     'description' => language::translate(__CLASS__ . ':description_paypal', 'Complete your purchase through PayPal.'),
                     'fields' => '',
@@ -457,9 +460,9 @@ class pm_paypal
             ],
             [
                 'key' => 'icon',
-                'default_value' => '',
+                'default_value' => self::DEFAULT_ICON,
                 'title' => language::translate(__CLASS__ . ':title_icon', 'Icon'),
-                'description' => language::translate(__CLASS__ . ':description_icon', 'Path to an image to be displayed next to the PayPal option.'),
+                'description' => language::translate(__CLASS__ . ':description_icon', 'Path to an image to be displayed next to the PayPal option. Defaults to the bundled official PayPal logo.'),
                 'function' => 'text()',
             ],
             [

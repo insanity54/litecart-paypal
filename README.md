@@ -47,6 +47,8 @@ small businesses can simply install it and start taking payments.
    - `includes/paypal/autoload.php`
    - `includes/paypal/src/*` (`Client`, `Config`, `Currency`,
      `PayPalException`, `Auth/*`, `Http/*`)
+   - `images/payment/paypal.png` (bundled official PayPal logo, used as
+     the default payment-option icon)
 
    The bundled `autoload.php` registers the add-on's classes; there
    is no Composer step on the store.
@@ -85,7 +87,7 @@ view module settings, so restrict admin accounts accordingly).
 | `fee` | `0` | Flat fee added to each order |
 | `tax_class_id` | *(empty)* | Tax class applied to the fee |
 | `order_status_id` | *(empty)* | Order status for paid orders; leave empty to keep the order's current status |
-| `icon` | *(empty)* | Path to an image shown next to the PayPal option |
+| `icon` | `images/payment/paypal.png` | Path to an image shown next to the PayPal option; defaults to the bundled official PayPal logo |
 | `debug` | `0` | Log detailed PayPal API errors to the PHP error log and show them in place of the generic customer message |
 | `priority` | `0` | Module processing priority |
 
@@ -150,6 +152,7 @@ PHP 8.1+ CLI with Composer, e.g. `docker run --rm -v "$PWD:/app" -w /app compose
 - `public_html/includes/paypal/src/Currency.php` — PayPal amount formatting per currency
 - `public_html/includes/paypal/src/Http/*` — HTTP transport (cURL) behind an interface
 - `public_html/includes/paypal/src/PayPalException.php` — API/transport exceptions with PayPal error details
+- `public_html/images/payment/paypal.png` — bundled official PayPal logo used as the default payment-option icon
 
 `README.md` and `AGENTS.md` at the repository root never ship to the store.
 
