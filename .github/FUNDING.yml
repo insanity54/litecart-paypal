@@ -2,4 +2,4 @@ liberapay: insanity54
 custom:
   - https://liberapay.com/insanity54/
   - https://www.paypal.com/paypalme/djcrispy
-  - https://btcpayserver.grimtech.net/stores/4DAiqBz5H3BPi7Ye4r1iMkRE36kPPqU3JmAmSnm6WjZd/paybutton#Alternative-Link
+  - https://btcpayserver.grimtech.net/api/v1/invoices?storeId=4DAiqBz5H3BPi7Ye4r1iMkRE36kPPqU3JmAmSnm6WjZd&currency=USD
