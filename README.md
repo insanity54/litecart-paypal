@@ -146,13 +146,16 @@ PHP 8.1+ CLI with Composer, e.g. `docker run --rm -v "$PWD:/app" -w /app compose
 
 ## Releases
 
-Every commit builds `build/litecart-paypal-v<version>.zip` locally via the
-husky pre-commit hook (run `npm install` once to enable husky; needs the
-`zip` command). Pushing to `main` runs `.github/workflows/release.yml`:
-it runs the checks above, then publishes/updates the GitHub Release for
-the current module version with that zip attached. The zip holds the
-contents of `public_html/` at its root, ready to upload into a LiteCart
-store or share on the LiteCart add-ons site.
+Every commit builds `build/litecart-paypal-v<version>.zip` and publishes
+it to the GitHub Release for the current module version, via the husky
+pre-commit hook and the GitHub CLI (`gh`). The hook needs `zip`, plus an
+authenticated `gh` (`gh auth login`) to publish — without `gh` it still
+builds the zip locally and skips publishing. Re-committing at the same
+version refreshes that release's zip; bump `$version` in
+`pm_paypal.inc.php` for a new release. The zip holds the contents of
+`public_html/` at its root, ready to upload into a LiteCart store or
+share on the LiteCart add-ons site. Run `npm install` once to enable
+husky; `git commit --no-verify` skips the hook.
 
 ## Files
 

@@ -1,14 +1,21 @@
 #!/bin/sh
-# Husky pre-commit: build the LiteCart install zip so a fresh, shareable
-# release artifact is always waiting in build/ after every commit.
+# Husky pre-commit: build the LiteCart install zip and publish it as the
+# GitHub Release for the current module version via the gh CLI.
 #
-# The zip holds the contents of public_html/ at its root
-# (includes/modules/payment/pm_paypal.inc.php, includes/paypal/*,
-# images/payment/paypal.png) — ready to upload into a LiteCart store or
-# share on the LiteCart add-ons site. build/ and *.zip are git-ignored,
-# so the artifact never enters git; pushing to origin also triggers
-# .github/workflows/release.yml, which publishes the same zip as the
-# GitHub Release asset for the current module version.
+# The zip holds the contents of public_html/ at its root — ready to upload
+# into a LiteCart store or share on the LiteCart add-ons site. build/ and
+# *.zip are git-ignored; the published copy lives on the GitHub Release
+# tagged v<version> (from pm_paypal::$version). Re-running at the same
+# version refreshes that release's zip (--clobber), so every commit keeps
+# the release current. Bump $version in pm_paypal.inc.php for a new release.
+#
+# Requires: zip, and gh authenticated (`gh auth login`) for publishing.
+# Without gh the zip is still built locally and publishing is skipped.
+# Note: gh tags a brand-new release at HEAD — at hook time that is the
+# previous commit; the zip asset always reflects the working tree being
+# committed.
+#
+# Escape hatch: git commit --no-verify skips this hook entirely.
 
 set -e
 
@@ -27,3 +34,20 @@ ZIP="build/litecart-paypal-v${VERSION}.zip"
 (cd public_html && zip -r -q "../${ZIP}" . -x '*.DS_Store' '*~')
 
 echo "husky pre-commit: release zip built at ${ZIP}"
+
+command -v gh >/dev/null 2>&1 || {
+  echo "husky pre-commit: 'gh' CLI not found — built ${ZIP} locally, skipping GitHub release publish." >&2
+  exit 0
+}
+
+TAG="v${VERSION}"
+
+if gh release view "$TAG" >/dev/null 2>&1; then
+  gh release upload "$TAG" "$ZIP" --clobber
+  echo "husky pre-commit: updated GitHub release ${TAG} with ${ZIP}"
+else
+  gh release create "$TAG" "$ZIP" \
+    --title "PayPal Payment Module ${TAG}" \
+    --generate-notes
+  echo "husky pre-commit: created GitHub release ${TAG} with ${ZIP}"
+fi
