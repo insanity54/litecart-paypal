@@ -1,0 +1,11 @@
+{
+  "name": "litecart-paypal",
+  "private": true,
+  "description": "Free PayPal payment module for LiteCart",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

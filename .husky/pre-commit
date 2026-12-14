@@ -1,0 +1,29 @@
+#!/bin/sh
+# Husky pre-commit: build the LiteCart install zip so a fresh, shareable
+# release artifact is always waiting in build/ after every commit.
+#
+# The zip holds the contents of public_html/ at its root
+# (includes/modules/payment/pm_paypal.inc.php, includes/paypal/*,
+# images/payment/paypal.png) — ready to upload into a LiteCart store or
+# share on the LiteCart add-ons site. build/ and *.zip are git-ignored,
+# so the artifact never enters git; pushing to origin also triggers
+# .github/workflows/release.yml, which publishes the same zip as the
+# GitHub Release asset for the current module version.
+
+set -e
+
+command -v zip >/dev/null 2>&1 || {
+  echo "husky pre-commit: 'zip' command not found — skipping release build." >&2
+  exit 0
+}
+
+VERSION=$(sed -n "s/.*public \$version = '\([^']*\)'.*/\1/p" public_html/includes/modules/payment/pm_paypal.inc.php | head -n 1)
+[ -n "$VERSION" ] || VERSION="dev"
+
+mkdir -p build
+rm -f build/litecart-paypal-v*.zip
+ZIP="build/litecart-paypal-v${VERSION}.zip"
+
+(cd public_html && zip -r -q "../${ZIP}" . -x '*.DS_Store' '*~')
+
+echo "husky pre-commit: release zip built at ${ZIP}"

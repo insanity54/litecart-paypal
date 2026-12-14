@@ -144,6 +144,16 @@ composer check   # lint + PHPStan (level 6) + PHPUnit
 `composer.lock` is included. PHP itself is not bundled — use any
 PHP 8.1+ CLI with Composer, e.g. `docker run --rm -v "$PWD:/app" -w /app composer:2 composer check`.
 
+## Releases
+
+Every commit builds `build/litecart-paypal-v<version>.zip` locally via the
+husky pre-commit hook (run `npm install` once to enable husky; needs the
+`zip` command). Pushing to `main` runs `.github/workflows/release.yml`:
+it runs the checks above, then publishes/updates the GitHub Release for
+the current module version with that zip attached. The zip holds the
+contents of `public_html/` at its root, ready to upload into a LiteCart
+store or share on the LiteCart add-ons site.
+
 ## Files
 
 - `public_html/includes/modules/payment/pm_paypal.inc.php` — LiteCart module class
