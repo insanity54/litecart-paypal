@@ -16,7 +16,7 @@ class pm_paypal
     public $name = 'PayPal';
     public $description = '';
     public $author = 'insanity54';
-    public $version = '1.0.0';
+    public $version = '1.0.1';
     public $support_link = 'https://github.com/insanity54/litecart-paypal';
     public $website = 'https://github.com/insanity54/litecart-paypal';
     public $priority = 0;
@@ -80,6 +80,20 @@ class pm_paypal
         return !empty($this->settings['client_id']) && !empty($this->settings['client_secret']);
     }
 
+    /**
+     * Official PayPal logo shown on the checkout page inside the payment
+     * option, on top of the small icon thumbnail LiteCart renders next to
+     * every payment option.
+     */
+    private function checkoutLogo(): string
+    {
+        $src = class_exists('document') && defined('FS_DIR_STORAGE')
+            ? document::href_rlink(FS_DIR_STORAGE . self::DEFAULT_ICON)
+            : self::DEFAULT_ICON;
+
+        return ' <img src="' . $src . '" alt="PayPal" style="display:block;max-width:150px;height:auto;margin-top:8px;">';
+    }
+
     public function options($items, $subtotal, $tax, $currency_code, $customer)
     {
         if (empty($this->settings['status'])) {
@@ -99,7 +113,7 @@ class pm_paypal
                     'id' => 'paypal',
                     'icon' => !empty($this->settings['icon']) ? $this->settings['icon'] : self::DEFAULT_ICON,
                     'name' => language::translate(__CLASS__ . ':title_paypal', 'PayPal'),
-                    'description' => language::translate(__CLASS__ . ':description_paypal', 'Complete your purchase through PayPal.'),
+                    'description' => language::translate(__CLASS__ . ':description_paypal', 'Complete your purchase through PayPal.') . $this->checkoutLogo(),
                     'fields' => '',
                     'cost' => (float) ($this->settings['fee'] ?? 0),
                     'tax_class_id' => (int) ($this->settings['tax_class_id'] ?? 0),

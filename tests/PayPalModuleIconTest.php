@@ -93,5 +93,19 @@ namespace LiteCartPayPal\Tests {
             self::assertNotNull($iconSetting);
             self::assertSame(self::DEFAULT_ICON, $iconSetting['default_value']);
         }
+
+        public function testCheckoutOptionShowsOfficialLogo(): void
+        {
+            $options = $this->module([])->options([], 0, 0, 'USD', []);
+
+            self::assertIsArray($options);
+            self::assertStringContainsString('<img', $options['options'][0]['description']);
+            self::assertStringContainsString(self::DEFAULT_ICON, $options['options'][0]['description']);
+        }
+
+        public function testModuleVersionIs101(): void
+        {
+            self::assertSame('1.0.1', $this->module([])->version);
+        }
     }
 }
