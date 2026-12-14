@@ -1,5 +1,7 @@
 # PayPal Payment Module
 
+[![Nightly](https://github.com/insanity54/litecart-paypal/actions/workflows/nightly.yml/badge.svg)](https://github.com/insanity54/litecart-paypal/actions/workflows/nightly.yml)
+
 A free [LiteCart](https://www.litecart.net) add-on that adds **PayPal**
 payments to your store. Customers are redirected to PayPal's hosted
 Checkout page, approve and pay there (PayPal balance, bank, or card
