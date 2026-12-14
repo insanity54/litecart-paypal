@@ -158,6 +158,14 @@ PHP 8.1+ CLI with Composer, e.g. `docker run --rm -v "$PWD:/app" -w /app compose
 
 `README.md` and `AGENTS.md` at the repository root never ship to the store.
 
+## Created by
+
+This code is freely provided by Chris Grimmett with the goal of helping
+fellow small business owners set up a shop. If it has helped you, please
+consider making a donation via [PayPal](https://www.paypal.com/paypalme/djcrispy),
+[Liberapay](https://liberapay.com/insanity54/), or
+[Bitcoin](https://btcpayserver.grimtech.net/stores/4DAiqBz5H3BPi7Ye4r1iMkRE36kPPqU3JmAmSnm6WjZd/paybutton#Alternative-Link).
+
 ## License
 
 Free for everyone. See [LiteCart](https://litecart.net) for more details.
