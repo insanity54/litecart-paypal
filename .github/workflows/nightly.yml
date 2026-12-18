@@ -42,10 +42,10 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Lint
-        run: php tools/lint.php
+        run: composer run lint --no-interaction --no-progress
 
       - name: Static analysis
-        run: phpstan analyse --no-progress
+        run: composer run analyse --no-interaction --no-progress
 
       - name: Test
-        run: phpunit
+        run: composer run test --no-interaction --no-progress
